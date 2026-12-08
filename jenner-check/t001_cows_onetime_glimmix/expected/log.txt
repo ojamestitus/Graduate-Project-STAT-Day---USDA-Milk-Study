@@ -1,0 +1,180 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Data step replaces the PROC IMPORT of the author's xlsx workbook (one-time measures sheet);
+5             48 animals sampled from Data/milk_onetime.csv. Everything after it is the original code. */
+6          data onetime;
+7          infile datalines;
+8          input year cowID herd $ milkAUC cowage calvedate precalveBW prebreedBW breedBW weanBW prebreedBWchange breedBWchange weanBWchange precalveBCS prebreedBCS breedBCS weanBCS calfbirth calf30 calf60 calf90 calf120 calfwean calfsex $;
+9          datalines;
+58         ;
+59         run;
+NOTE: DATA WORK.ONETIME
+
+NOTE: Processing inline DATALINES (48 lines)
+
+NOTE: The data set WORK.ONETIME has 48 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+60
+61         *create the variable for calf age within year season;
+62         proc sort data = onetime nodupkey out=firstdate;
+63         by year herd calvedate;
+64         run;
+NOTE: PROC SORT data=WORK.ONETIME
+
+NOTE: There were 48 observations read from the data set WORK.ONETIME.
+NOTE: 10 observations with duplicate key values were deleted.
+NOTE: The data set WORK.FIRSTDATE has 38 observations and 24 variables.
+NOTE: PROC SORT statement used.
+65         data firstd (keep=year herd firstd);
+66         set firstdate;
+67         by year herd calvedate;
+68         if first.herd;
+69         firstd=calvedate;
+70         run;
+NOTE: DATA WORK.FIRSTD
+
+
+NOTE: There were 38 observations read from the data set WORK.FIRSTDATE.
+NOTE: The data set WORK.FIRSTD has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+71         data onetimea;
+72         merge onetime firstd;
+73         by year herd;
+74         cdate=calvedate-firstd+1;
+75         seasonyr=trim(left(herd))||trim(left(year));
+76         if cowage<7 then cowagen=cowage;
+77         else cowagen=6;
+78         run;
+NOTE: DATA WORK.ONETIMEA
+
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      75:38
+
+NOTE: There were 48 observations read from the data set WORK.ONETIME.
+NOTE: There were 4 observations read from the data set WORK.FIRSTD.
+NOTE: The data set WORK.ONETIMEA has 48 observations and 28 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+79
+80
+81         *-----------------------------------------------------------------------------------------------------------------------------
+82         Models with quadratic effects:
+83         -------------------------------------------------------------------------------------------------
+84         Effect of body weights for cow:
+85         -------------------------------------------------------------------------------------------------;
+86
+87
+88         proc glimmix data=onetimea noclprint;
+89         class  seasonyr calfsex cowagen;
+90         model precalvebw=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+91         random seasonyr;
+92         run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+93
+94         proc glimmix data=onetimea noclprint;
+95         class  seasonyr calfsex cowagen;
+96         model prebreedbw=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+97         random seasonyr;
+98         run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+99
+100        proc glimmix data=onetimea noclprint;
+101        class  seasonyr calfsex cowagen;
+102        model breedbw=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+103        random seasonyr;
+104        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+105
+106        proc glimmix data=onetimea noclprint;
+107        class  seasonyr calfsex cowagen;
+108        model weanbw=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+109        random seasonyr;
+110        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+111
+112        *-------------------------------------------------------------------------------------------------
+113        Effect of change in body weight for cow:
+114        -------------------------------------------------------------------------------------------------;
+115
+116        proc glimmix data=onetimea noclprint;
+117        class  seasonyr calfsex cowagen;
+118        model prebreedBWchange=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+119        random seasonyr;
+120        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+121
+122        proc glimmix data=onetimea noclprint;
+123        class  seasonyr calfsex cowagen;
+124        model breedBWchange=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+125        random seasonyr;
+126        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+127
+128        proc glimmix data=onetimea noclprint;
+129        class  seasonyr calfsex cowagen;
+130        model weanBWchange=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+131        random seasonyr;
+132        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+133
+134        *-------------------------------------------------------------------------------------------------
+135        Effect of body condition score for cow:
+136        -------------------------------------------------------------------------------------------------;
+137
+138        proc glimmix data=onetimea noclprint;
+139        class  seasonyr calfsex cowagen;
+140        model precalvebcs=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+141        random seasonyr;
+142        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+143
+144        proc glimmix data=onetimea noclprint;
+145        class  seasonyr calfsex cowagen;
+146        model prebreedbcs=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+147        random seasonyr;
+148        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+149
+150        proc glimmix data=onetimea noclprint;
+151        class  seasonyr calfsex cowagen;
+152        model breedbcs=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+153        random seasonyr;
+154        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+155
+156        proc glimmix data=onetimea noclprint;
+157        class  seasonyr calfsex cowagen;
+158        model weanbcs=calfsex cdate cdate*cdate cowagen milkauc /htype=1 s;* ddfm=kr2;
+159        random seasonyr;
+160        run;
+NOTE: PROC GLIMMIX data=WORK.ONETIMEA
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+161

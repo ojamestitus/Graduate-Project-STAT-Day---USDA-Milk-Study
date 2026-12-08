@@ -1,0 +1,131 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Data step replaces the PROC IMPORT of cow_bwbcs.csv; 80 rows (20 cows x 4 stages) sampled from Data/cow_bwbcs.csv.
+5             Everything after it is the original code. */
+6          data bwbcs;
+7          infile datalines;
+8          input cowID seasonyr $ milkAUC cowagen cdate calfsex $ stage $ BCS BW;
+9          datalines;
+90         ;
+91         run;
+NOTE: DATA WORK.BWBCS
+
+NOTE: Processing inline DATALINES (80 lines)
+
+NOTE: The data set WORK.BWBCS has 80 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+92
+93         data bwbcsn;
+94         merge bwbcs;
+95         if stage = "precalve" then stage = 1;
+96         if stage = "prebreed" then stage = 2;
+97         if stage = "breed" then stage = 3;
+98         if stage = "wean" then stage =4;
+99         run;
+NOTE: DATA WORK.BWBCSN
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      95:36   96:36   97:33   98:31
+
+NOTE: There were 80 observations read from the data set WORK.BWBCS.
+NOTE: The data set WORK.BWBCSN has 80 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+100
+101        proc print data=bwbcsn;
+102        run;
+NOTE: PROC PRINT data=WORK.BWBCSN
+
+
+NOTE: There were 80 observations read from the data set WORK.BWBCSN.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+103
+104
+105        *----------------------------------------------------------------------
+106        Body weight
+107        ----------------------------------------------------------------------;
+108        title "Unstructured";
+109        proc glimmix data=bwbcsn noclprint;
+110        class  seasonyr cowID calfsex cowagen stage;
+111        model BW= stage|calfsex stage|cdate stage|cowagen stage|milkauc/htype=1,3 s;
+112        random _residual_/type=un subject=cowID(seasonyr);
+113        ods output covparms=cov;
+114        run;
+NOTE: PROC GLIMMIX data=WORK.BWBCSN
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+115        *Note: this is the best covariance pattern;
+116
+117        title "AR(1)";
+118        proc glimmix data=bwbcsn noclprint;
+119        class  seasonyr cowID calfsex cowagen stage;
+120        model BW= stage calfsex cdate cowagen milkauc/htype=1,3 s;
+121        random _residual_/type=AR(1) subject=cowID(seasonyr);
+122        ods output covparms=cov;
+123        run;
+NOTE: PROC GLIMMIX data=WORK.BWBCSN
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+124
+125        title "Compound Symmetry";
+126        proc glimmix data=bwbcsn noclprint;
+127        class  seasonyr cowID calfsex cowagen stage;
+128        model BW= stage calfsex cdate cowagen milkauc/htype=1,3 s;
+129        random _residual_/type=cs subject=cowID(seasonyr);
+130        ods output covparms=cov;
+131        run;
+NOTE: PROC GLIMMIX data=WORK.BWBCSN
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+132
+133
+134        *----------------------------------------------------------------------
+135        Body condition
+136        ----------------------------------------------------------------------;
+137        title "Unstructured";
+138        proc glimmix data=bwbcsn noclprint;
+139        class  seasonyr cowID calfsex cowagen stage;
+140        model BCS= stage|calfsex stage|cdate stage|cowagen stage|milkauc/htype=1,3 s;
+141        random _residual_/type=un subject=cowID(seasonyr);
+142        ods output covparms=cov;
+143        run;
+NOTE: PROC GLIMMIX data=WORK.BWBCSN
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+144        *Note: this is the best covariance pattern;
+145
+146        title "AR(1)";
+147        proc glimmix data=bwbcsn noclprint;
+148        class  seasonyr cowID calfsex cowagen stage;
+149        model BCS= stage calfsex cdate cowagen milkauc/htype=1,3 s;
+150        random _residual_/type=AR(1) subject=cowID(seasonyr);
+151        ods output covparms=cov;
+152        run;
+NOTE: PROC GLIMMIX data=WORK.BWBCSN
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+153
+154        title "Compound Symmetry";
+155        proc glimmix data=bwbcsn noclprint;
+156        class  seasonyr cowID calfsex cowagen stage;
+157        model BCS= stage calfsex cdate cowagen milkauc/htype=1,3 s;
+158        random _residual_/type=cs subject=cowID(seasonyr);
+159        ods output covparms=cov;
+160        run;
+NOTE: PROC GLIMMIX data=WORK.BWBCSN
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+161
+162        proc univariate data=bwbcsn normal plots;
+163        var BCS;
+164        histogram;
+165        run;
+NOTE: PROC UNIVARIATE

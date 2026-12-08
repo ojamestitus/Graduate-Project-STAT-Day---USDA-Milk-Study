@@ -1,0 +1,251 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Data step replaces the PROC IMPORT of calfweights.csv; 96 rows (16 cows x 6 weigh-ins) sampled from Data/calfweights.csv.
+5             Everything after it is the original code. */
+6          data calves;
+7          infile datalines;
+8          input cowID milkAUC cowagen cdate seasonyr $ calfsex $ day $ calfweight;
+9          datalines;
+106        ;
+107        run;
+NOTE: DATA WORK.CALVES
+
+NOTE: Processing inline DATALINES (96 lines)
+
+NOTE: The data set WORK.CALVES has 96 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+108
+109        proc print data=calves;
+110        run;
+NOTE: PROC PRINT data=WORK.CALVES
+
+
+NOTE: There were 96 observations read from the data set WORK.CALVES.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111
+112        data calves;
+113        set calves;
+114        dayn=day+0;
+115        run;
+NOTE: DATA WORK.CALVES
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      114:6
+
+NOTE: There were 96 observations read from the data set WORK.CALVES.
+NOTE: The data set WORK.CALVES has 96 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+116
+117        *Old code
+118        */proc glimmix data=calves noclprint;
+119        *class  seasonyr cowID calfsex cowagen day;
+120        *model calfweight= day calfsex cdate cowagen milkauc milkauc*day /htype=1 s;
+121        *random seasonyr;
+122        *random _residual_/type=un subject=cowID;
+123        */run;
+124
+125        *From Kathy
+126        ------------------------------------------------------------------------------------------------
+127        ;
+128        proc sort data=calves;
+129        by seasonyr cowid dayn;
+130        run;
+NOTE: PROC SORT data=WORK.CALVES
+
+NOTE: There were 96 observations read from the data set WORK.CALVES.
+NOTE: The data set WORK.CALVES has 96 observations and 9 variables.
+NOTE: PROC SORT statement used.
+131        proc freq data=calves;
+132        table dayn;
+133        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+134        proc freq data=calves;
+135        table cowagen*seasonyr;
+136        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+137        proc glimmix data=calves noclprint;
+138        class  seasonyr cowID calfsex cowagen dayn;
+139        model calfweight= dayn|calfsex  dayn|cowagen dayn|cdate dayn|milkauc/htype=1,3 s;
+140        random _residual_/type=un subject=cowID(seasonyr);
+141        lsmeans dayn*calfsex  dayn*cowagen/slicediff=(dayn);
+142        run;
+NOTE: PROC GLIMMIX data=WORK.CALVES
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+143        data graph;
+144        do milkauc=400 to 1600 by 100;
+145        do dayn=0,30,60,90,120,200;
+146        wt=155.30+0.08432*milkauc+((dayn=0)*(-.08645)+
+147        (dayn=30)*(-.07691)+(dayn=60)*(-.06681)+
+148        (dayn=90)*(-.05511)+
+149        (dayn=120)*(-.04496))*milkauc;output;
+150        end;
+151        end;
+152        run;
+NOTE: DATA WORK.GRAPH
+
+
+NOTE: The data set WORK.GRAPH has 78 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+153        proc sort data=calves;
+154        by dayn;
+155
+156        proc sgplot data=graph;
+NOTE: PROC SORT data=WORK.CALVES
+
+NOTE: There were 96 observations read from the data set WORK.CALVES.
+NOTE: The data set WORK.CALVES has 96 observations and 9 variables.
+NOTE: PROC SORT statement used.
+157        title "Assocation of Milk AUC and Calf Weight for each day";
+158          series y=wt x=milkauc/group=dayn;
+159          xaxis label = "Milk AUC";
+160          yaxis label = "Calf Weight";
+161        run;
+NOTE: PROC SGPLOT data=WORK.GRAPH
+
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+162        proc means data=calves;
+163        by dayn;
+164        var milkauc calfweight;
+165        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+166        proc glimmix data=calves noclprint;
+167        where dayn=0;
+168        class  seasonyr cowID calfsex cowagen;
+169        model calfweight= calfsex cdate cowagen milkauc /htype=1,3 s;
+170        random calfsex cowagen/subject=cowid(seasonyr);
+171        run;
+NOTE: PROC GLIMMIX data=WORK.CALVES
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+172
+173
+174
+175        *--------------------------------------------------------------------------------------------;
+176
+177        title "Unstructured";
+178        proc glimmix data=calves noclprint;
+179        class  seasonyr cowID calfsex cowagen dayn;
+180        model calfweight= dayn calfsex cdate cowagen milkauc/htype=1,3 s;
+181        random _residual_/type=un subject=cowID(seasonyr);
+182
+183        ods output covparms=cov;
+184        run;
+NOTE: PROC GLIMMIX data=WORK.CALVES
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+185        **This is the best model based on fit statistics, but I did try CS and ANTE(1). Quadratic for cdate was insignificant;
+186
+187        title "Compound Symmetry";
+188        proc glimmix data=calves noclprint;
+189        class  seasonyr cowID calfsex cowagen dayn;
+190        model calfweight= dayn calfsex cdate cowagen milkauc/htype=1,3 s;
+191        random _residual_/type=cs subject=cowID(seasonyr);
+192        run;
+NOTE: PROC GLIMMIX data=WORK.CALVES
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+193
+194        proc print data=cov;
+195        run;
+NOTE: PROC PRINT data=WORK.COV
+
+
+NOTE: There were 21 observations read from the data set WORK.COV.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+196        data times;
+197        do time1=1 to 6;
+198         do time2=1 to time1;
+199          dist=time1-time2;
+200          output;
+201          end;
+202          end;
+203          run;
+NOTE: DATA WORK.TIMES
+
+
+NOTE: The data set WORK.TIMES has 21 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+204        proc print;
+205        run;
+NOTE: PROC PRINT data=WORK.TIMES
+
+
+NOTE: There were 21 observations read from the data set WORK.TIMES.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+206        data covplot;
+207          merge times cov;
+208          proc print;
+NOTE: DATA WORK.COVPLOT
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 21 observations read from the data set WORK.TIMES.
+NOTE: There were 21 observations read from the data set WORK.COV.
+NOTE: The data set WORK.COVPLOT has 21 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+209        run;
+NOTE: PROC PRINT data=WORK.COVPLOT
+
+
+NOTE: There were 21 observations read from the data set WORK.COVPLOT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+210        data covp2;
+211        set cov;
+212        time1=substr(covparm,4,1);
+213        time2=substr(covparm,6,1);
+214        run;
+NOTE: DATA WORK.COVP2
+
+
+NOTE: There were 21 observations read from the data set WORK.COV.
+NOTE: The data set WORK.COVP2 has 21 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+215        proc print;
+216        run;
+NOTE: PROC PRINT data=WORK.COVP2
+
+
+NOTE: There were 21 observations read from the data set WORK.COVP2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+217        axis1 value=(font=swiss2 h=2) label=(angle=90 f=swiss h=2 'Covariance of between Subj effects');
+218        axis2 value=(font=swiss h=2) label=(f=swiss h=2 'Distance');
+219        legend1 value=(font=swiss h=2) label=(f=swiss h=2 'From Time');
+220        symbol1 color=black interpol=join line=1 value=square;
+221        symbol2 color=black interpol=join line=2 value=circle;
+222        symbol3 color=black interpol=join line=20 value=triangle;
+223        symbol4 color=black interpol=join line=4 value=star;
+224        title 'Unstructured covariance pattern';
+225        run;
+226        proc gplot data=covplot;
+227        plot estimate*dist=time2/vaxis=axis1 haxis=axis2 legend=legend1;
+228        run;
+NOTE: PROC GPLOT data=WORK.COVPLOT
+

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-08T00:00:00Z",
+  "_captured_run_id": "r_88647f3053fc4800984c6fbc6cdc9fe4",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: DATA WORK.CALVES",
+    "NOTE: Processing inline DATALINES (96 lines)"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,1047 @@
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     1
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          precalveBW                   
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  485.95593317           .  4.065978
+                                  1         0            5  484.80727438  1.14865879  4.281052
+                                  2         0            6  484.61675147  0.19052291  3.762861
+                                  3         0            3  483.91894464  0.69780684   0.63945
+                                  4         0            3  483.91878889  0.00015575  0.674226
+                                  5         0            3  483.90981865  0.00897024  0.030256
+                                  6         0            3   483.9097993  0.00001935  0.001308
+                                  7         0            3  483.90979925  0.00000004  0.000132
+                                  8         0            3  483.90979925  0.00000000  0.000064
+                                  9         0            3  483.90979925  0.00000000  0.000079
+                                 10         0            9  483.90979925  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood       483.91
+                                           AIC  (smaller is better)    487.91
+                                           AICC (smaller is better)    488.22
+                                           BIC  (smaller is better)    486.68
+                                           CAIC (smaller is better)    488.68
+                                           HQIC (smaller is better)    485.22
+                                           Generalized Chi-Square    87785.27
+                                           Gener. Chi-Square / DF     2090.13
+
+                                            Covariance Parameter Estimates   
+
+                                          Cov Parm   Estimate  Standard Error
+                                          --------  ---------  --------------
+                                          seasonyr   289.2854        436.5872
+                                          Residual  2090.1254        473.6392
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      623.27         56.1305         3     11.10    0.0016
+                          calfsex      -18.4382         15.7310        39     -1.17    0.2483
+                          calfsex             0               .         .         .         .
+                          cdate          4.3455          3.8586        39      1.13    0.2670
+                          cdate*cdate   -0.2402          0.1723        39     -1.39    0.1712
+                          cowagen      -59.5959         16.9742        39     -3.51    0.0011
+                          cowagen             0               .         .         .         .
+                          milkAUC      -0.08891         0.04256        39     -2.09    0.0433
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      0.01    0.9149
+                                  cdate               1        39      0.84    0.3664
+                                  cdate*cdate         1        39      2.09    0.1561
+                                  cowagen             1        39     10.40    0.0025
+                                  milkAUC             1        39      4.36    0.0433
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     2
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          prebreedBW                   
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  487.80248977           .  2.114345
+                                  1         0            4  487.44601213  0.35647764  0.122532
+                                  2         0            3  487.44575163  0.00026050  0.087289
+                                  3         0            3  487.44545721  0.00029442  0.001733
+                                  4         0            3   487.4454571  0.00000011  0.000065
+                                  5         0            4   487.4454571  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood       487.45
+                                           AIC  (smaller is better)    491.45
+                                           AICC (smaller is better)    491.75
+                                           BIC  (smaller is better)    490.22
+                                           CAIC (smaller is better)    492.22
+                                           HQIC (smaller is better)    488.75
+                                           Generalized Chi-Square    89428.97
+                                           Gener. Chi-Square / DF     2129.26
+
+                                            Covariance Parameter Estimates   
+
+                                          Cov Parm   Estimate  Standard Error
+                                          --------  ---------  --------------
+                                          seasonyr  1103.9649       1149.9958
+                                          Residual  2129.2612        483.7857
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      657.55         58.9579         3     11.15    0.0015
+                          calfsex      -14.3564         16.1651        39     -0.89    0.3799
+                          calfsex             0               .         .         .         .
+                          cdate          4.7648          3.9019        39      1.22    0.2294
+                          cdate*cdate   -0.2365          0.1750        39     -1.35    0.1845
+                          cowagen      -62.7655         17.9863        39     -3.49    0.0012
+                          cowagen             0               .         .         .         .
+                          milkAUC       -0.1335         0.04369        39     -3.06    0.0040
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      0.04    0.8430
+                                  cdate               1        39      2.40    0.1293
+                                  cdate*cdate         1        39      1.66    0.2050
+                                  cowagen             1        39      9.34    0.0040
+                                  milkAUC             1        39      9.34    0.0040
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     3
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          breedBW                      
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  501.40032093           .  4.379666
+                                  1         0            4  498.77111557  2.62920536  0.074924
+                                  2         0            5  498.77109613  0.00001944  0.067849
+                                  3         0            3  498.77100511  0.00009103  0.000037
+                                  4         0           10  498.77100511  0.00000000  0.000105
+                                  5         0           41  498.77100511  0.00000000  0.000105
+                                  6         0           41  498.77100511  0.00000000  0.000105
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                    Fit Statistics           
+
+                                          -2 Res Log Likelihood        498.77
+                                          AIC  (smaller is better)     502.77
+                                          AICC (smaller is better)     503.08
+                                          BIC  (smaller is better)     501.54
+                                          CAIC (smaller is better)     503.54
+                                          HQIC (smaller is better)     500.08
+                                          Generalized Chi-Square    127042.11
+                                          Gener. Chi-Square / DF      3024.81
+
+                                            Covariance Parameter Estimates   
+
+                                          Cov Parm   Estimate  Standard Error
+                                          --------  ---------  --------------
+                                          seasonyr   267.9607        493.1385
+                                          Residual  3024.8121        684.0565
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      652.42         66.9857         3      9.74    0.0023
+                          calfsex       11.0389         18.7849        39      0.59    0.5602
+                          calfsex             0               .         .         .         .
+                          cdate          0.5727          4.6380        39      0.12    0.9024
+                          cdate*cdate  -0.01531          0.2068        39     -0.07    0.9414
+                          cowagen      -54.0998         20.0069        39     -2.70    0.0101
+                          cowagen             0               .         .         .         .
+                          milkAUC       -0.1140         0.05087        39     -2.24    0.0308
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      2.03    0.1620
+                                  cdate               1        39      2.42    0.1277
+                                  cdate*cdate         1        39      0.00    0.9770
+                                  cowagen             1        39      5.57    0.0234
+                                  milkAUC             1        39      5.02    0.0308
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     4
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          weanBW                       
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  494.74221452           .  4.210643
+                                  1         0            4  493.26080805  1.48140648  4.042822
+                                  2         0            3  492.87224341  0.38856464  4.050399
+                                  3         0            5  492.45777139  0.41447201  0.463478
+                                  4         0            3  492.45327021  0.00450118  0.036463
+                                  5         0            3  492.45324343  0.00002678  0.001058
+                                  6         0            3  492.45324341  0.00000003  0.000151
+                                  7         0            4  492.45324341  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                    Fit Statistics           
+
+                                          -2 Res Log Likelihood        492.45
+                                          AIC  (smaller is better)     496.45
+                                          AICC (smaller is better)     496.76
+                                          BIC  (smaller is better)     495.23
+                                          CAIC (smaller is better)     497.23
+                                          HQIC (smaller is better)     493.76
+                                          Generalized Chi-Square    108317.29
+                                          Gener. Chi-Square / DF      2578.98
+
+                                            Covariance Parameter Estimates   
+
+                                          Cov Parm   Estimate  Standard Error
+                                          --------  ---------  --------------
+                                          seasonyr   298.4303        486.0886
+                                          Residual  2578.9830        584.0434
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      613.49         62.1357         3      9.87    0.0022
+                          calfsex      -11.9520         17.4223        39     -0.69    0.4968
+                          calfsex             0               .         .         .         .
+                          cdate          6.0619          4.2848        39      1.41    0.1651
+                          cdate*cdate   -0.2957          0.1912        39     -1.55    0.1301
+                          cowagen      -45.7660         18.7017        39     -2.45    0.0190
+                          cowagen             0               .         .         .         .
+                          milkAUC       -0.1032         0.04715        39     -2.19    0.0347
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      0.01    0.9290
+                                  cdate               1        39      1.19    0.2826
+                                  cdate*cdate         1        39      2.23    0.1430
+                                  cowagen             1        39      4.46    0.0412
+                                  milkAUC             1        39      4.79    0.0347
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     5
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          prebreedBWchange             
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1   442.9493538           .  17.72102
+                                  1         0            3  438.14969441  4.79965939  6.584633
+                                  2         0            3  436.89321024  1.25648417  3.633613
+                                  3         0            3  436.10972314  0.78348710  1.615863
+                                  4         0            3   435.8314072  0.27831594  0.691918
+                                  5         0            3  435.74750115  0.08390605  0.233857
+                                  6         0            3  435.73406166  0.01343949   0.05355
+                                  7         0            3  435.73322989  0.00083177  0.005674
+                                  8         0            3  435.73322012  0.00000976  0.000155
+                                  9         0            3  435.73322012  0.00000001         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood       435.73
+                                           AIC  (smaller is better)    439.73
+                                           AICC (smaller is better)    440.04
+                                           BIC  (smaller is better)    438.51
+                                           CAIC (smaller is better)    440.51
+                                           HQIC (smaller is better)    437.04
+                                           Generalized Chi-Square    22074.81
+                                           Gener. Chi-Square / DF      525.59
+
+                                            Covariance Parameter Estimates   
+
+                                          Cov Parm   Estimate  Standard Error
+                                          --------  ---------  --------------
+                                          seasonyr  3426.7647       2855.4610
+                                          Residual   525.5906        119.0481
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept     27.7354         40.7054         3      0.68    0.5445
+                          calfsex       -4.1755          8.1181        39     -0.51    0.6099
+                          calfsex             0               .         .         .         .
+                          cdate          0.2065          1.9405        39      0.11    0.9158
+                          cdate*cdate  -0.04066         0.08731        39     -0.47    0.6440
+                          cowagen       -2.8122          9.1953        39     -0.31    0.7614
+                          cowagen             0               .         .         .         .
+                          milkAUC      -0.02582         0.02195        39     -1.18    0.2465
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      0.00    0.9499
+                                  cdate               1        39      0.32    0.5759
+                                  cdate*cdate         1        39      0.12    0.7299
+                                  cowagen             1        39      0.01    0.9124
+                                  milkAUC             1        39      1.38    0.2465
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     6
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          breedBWchange                
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  445.59864635           .  4.790723
+                                  1         0            3   444.8838619  0.71478444  1.461092
+                                  2         0            3   444.7737032  0.11015870  0.630708
+                                  3         0            3  444.74229511  0.03140809   0.15681
+                                  4         0            3  444.73987824  0.00241687  0.023643
+                                  5         0            3  444.73981899  0.00005925  0.001089
+                                  6         0            3  444.73981886  0.00000013         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood       444.74
+                                           AIC  (smaller is better)    448.74
+                                           AICC (smaller is better)    449.05
+                                           BIC  (smaller is better)    447.51
+                                           CAIC (smaller is better)    449.51
+                                           HQIC (smaller is better)    446.05
+                                           Generalized Chi-Square    29535.52
+                                           Gener. Chi-Square / DF      703.23
+
+                                            Covariance Parameter Estimates   
+
+                                          Cov Parm   Estimate  Standard Error
+                                          --------  ---------  --------------
+                                          seasonyr  1512.9337       1302.4658
+                                          Residual   703.2265        159.2567
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept     39.8020         38.0269         3      1.05    0.3721
+                          calfsex       18.0288          9.3698        39      1.92    0.0617
+                          calfsex             0               .         .         .         .
+                          cdate         -3.5060          2.2442        39     -1.56    0.1263
+                          cdate*cdate    0.1632          0.1009        39      1.62    0.1138
+                          cowagen       -7.0170         10.5749        39     -0.66    0.5109
+                          cowagen             0               .         .         .         .
+                          milkAUC      -0.01970         0.02533        39     -0.78    0.4415
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      6.18    0.0173
+                                  cdate               1        39      0.15    0.6990
+                                  cdate*cdate         1        39      2.74    0.1056
+                                  cowagen             1        39      0.30    0.5859
+                                  milkAUC             1        39      0.60    0.4415
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     7
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          weanBWchange                 
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  433.57841336           .  10.58108
+                                  1         0            3  431.32505129  2.25336207  3.763705
+                                  2         0            3  430.80330482  0.52174647  1.955165
+                                  3         0            3  430.53895315  0.26435167  0.756049
+                                  4         0            3  430.47628162  0.06267153  0.251614
+                                  5         0            3  430.46679912  0.00948250  0.051299
+                                  6         0            3   430.4663459  0.00045321  0.004602
+                                  7         0            3  430.46634213  0.00000377  0.000095
+                                  8         0            3  430.46634213  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood       430.47
+                                           AIC  (smaller is better)    434.47
+                                           AICC (smaller is better)    434.77
+                                           BIC  (smaller is better)    433.24
+                                           CAIC (smaller is better)    435.24
+                                           HQIC (smaller is better)    431.77
+                                           Generalized Chi-Square    20237.31
+                                           Gener. Chi-Square / DF      481.84
+
+                                            Covariance Parameter Estimates   
+
+                                          Cov Parm   Estimate  Standard Error
+                                          --------  ---------  --------------
+                                          seasonyr  1809.5385       1521.0412
+                                          Residual   481.8407        109.1048
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      3.8492         34.4278         3      0.11    0.9180
+                          calfsex       -3.6327          7.7666        39     -0.47    0.6426
+                          calfsex             0               .         .         .         .
+                          cdate          1.5313          1.8579        39      0.82    0.4148
+                          cdate*cdate  -0.09546         0.08357        39     -1.14    0.2603
+                          cowagen        0.3327          8.7854        39      0.04    0.9700
+                          cowagen             0               .         .         .         .
+                          milkAUC      -0.01070         0.02100        39     -0.51    0.6131
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      0.01    0.9211
+                                  cdate               1        39      0.43    0.5146
+                                  cdate*cdate         1        39      1.16    0.2881
+                                  cowagen             1        39      0.02    0.8986
+                                  milkAUC             1        39      0.26    0.6131
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     8
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          precalveBCS                  
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  91.592855142           .  3.707741
+                                  1         0            7   90.67760271  0.91525243  3.138912
+                                  2         0            4  90.623329616  0.05427309  5.864823
+                                  3         0            3  90.315698754  0.30763086   1.87599
+                                  4         0            3  90.228320422  0.08737833  0.833464
+                                  5         0            3  90.213958609  0.01436181  0.316571
+                                  6         0            3  90.212019079  0.00193953  0.032456
+                                  7         0            3  90.211997428  0.00002165  0.001086
+                                  8         0            3  90.211997404  0.00000002  0.000046
+                                  9         0            4  90.211997403  0.00000000  0.000017
+                                 10         0            3  90.211997403  0.00000000  0.000055
+                                 11         0            9  90.211997403  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood        90.21
+                                           AIC  (smaller is better)     94.21
+                                           AICC (smaller is better)     94.52
+                                           BIC  (smaller is better)     92.98
+                                           CAIC (smaller is better)     94.98
+                                           HQIC (smaller is better)     91.52
+                                           Generalized Chi-Square        7.26
+                                           Gener. Chi-Square / DF        0.17
+
+                                             Covariance Parameter Estimates  
+
+                                           Cov Parm  Estimate  Standard Error
+                                           --------  --------  --------------
+                                           seasonyr    0.0434          0.0481
+                                           Residual    0.1729          0.0390
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      5.4770          0.5178         3     10.58    0.0018
+                          calfsex      -0.06627          0.1444        39     -0.46    0.6488
+                          calfsex             0               .         .         .         .
+                          cdate        -0.00264         0.03513        39     -0.08    0.9405
+                          cdate*cdate  5.164E-4        0.001572        39      0.33    0.7443
+                          cowagen      -0.06071          0.1583        39     -0.38    0.7034
+                          cowagen             0               .         .         .         .
+                          milkAUC      -3.44E-4        3.903E-4        39     -0.88    0.3836
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      0.46    0.5038
+                                  cdate               1        39      1.13    0.2939
+                                  cdate*cdate         1        39      0.16    0.6879
+                                  cowagen             1        39      0.06    0.8143
+                                  milkAUC             1        39      0.78    0.3836
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026     9
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          prebreedBCS                  
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  76.622309954           .  2.332808
+                                  1         0            3  76.399969997  0.22233996  0.550764
+                                  2         0            3  76.381932841  0.01803716  0.173248
+                                  3         0            3  76.379708207  0.00222463  0.020443
+                                  4         0            3  76.379675149  0.00003306   0.00089
+                                  5         0            3  76.379675086  0.00000006         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood        76.38
+                                           AIC  (smaller is better)     80.38
+                                           AICC (smaller is better)     80.69
+                                           BIC  (smaller is better)     79.15
+                                           CAIC (smaller is better)     81.15
+                                           HQIC (smaller is better)     77.69
+                                           Generalized Chi-Square        4.69
+                                           Gener. Chi-Square / DF        0.11
+
+                                             Covariance Parameter Estimates  
+
+                                           Cov Parm  Estimate  Standard Error
+                                           --------  --------  --------------
+                                           seasonyr    0.1719          0.1509
+                                           Residual    0.1117          0.0253
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      5.9491          0.4607         3     12.91    0.0010
+                          calfsex      -0.02447          0.1179        39     -0.21    0.8367
+                          calfsex             0               .         .         .         .
+                          cdate         0.02276         0.02828        39      0.81    0.4257
+                          cdate*cdate   -9.1E-4        0.001271        39     -0.72    0.4784
+                          cowagen       -0.2081          0.1328        39     -1.57    0.1253
+                          cowagen             0               .         .         .         .
+                          milkAUC      -4.71E-4        3.188E-4        39     -1.48    0.1479
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      0.02    0.8848
+                                  cdate               1        39      1.30    0.2605
+                                  cdate*cdate         1        39      0.46    0.5029
+                                  cowagen             1        39      1.85    0.1819
+                                  milkAUC             1        39      2.18    0.1479
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026    10
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          breedBCS                     
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  62.641195679           .  4.067587
+                                  1         0            5  61.467855287  1.17334039  4.439377
+                                  2         0            6  61.440332758  0.02752253  3.889989
+                                  3         0            3  60.633235033  0.80709772  1.081164
+                                  4         0            4  60.605835289  0.02739974  0.109975
+                                  5         0            3  60.605587017  0.00024827  0.010341
+                                  6         0            3  60.605584818  0.00000220  0.000082
+                                  7         0            6  60.605584818  0.00000000  0.000025
+                                  8         0            3  60.605584817  0.00000000  0.000023
+                                  9         0            5  60.605584817  0.00000000  0.000029
+                                 10         0            4  60.605584817  0.00000000  0.000028
+                                 11         0           11  60.605584817  0.00000000  0.000053
+                                 12         0            6  60.605584817  0.00000000  0.000109
+                                 13         0            7  60.605584817  0.00000000  0.000063
+                                 14         0           29  60.605584817  0.00000000  0.000063
+                                 15         0           40  60.605584817  0.00000000  0.000063
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood        60.61
+                                           AIC  (smaller is better)     64.61
+                                           AICC (smaller is better)     64.91
+                                           BIC  (smaller is better)     63.38
+                                           CAIC (smaller is better)     65.38
+                                           HQIC (smaller is better)     61.91
+                                           Generalized Chi-Square        3.68
+                                           Gener. Chi-Square / DF        0.09
+
+                                             Covariance Parameter Estimates  
+
+                                           Cov Parm  Estimate  Standard Error
+                                           --------  --------  --------------
+                                           seasonyr    0.0123          0.0184
+                                           Residual    0.0877          0.0199
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      6.0406          0.3636         3     16.61    0.0005
+                          calfsex       0.02417          0.1019        39      0.24    0.8138
+                          calfsex             0               .         .         .         .
+                          cdate        0.005096         0.02499        39      0.20    0.8395
+                          cdate*cdate  -6.81E-4        0.001116        39     -0.61    0.5455
+                          cowagen       -0.2506          0.1100        39     -2.28    0.0283
+                          cowagen             0               .         .         .         .
+                          milkAUC      -2.18E-4        2.757E-4        39     -0.79    0.4343
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      1.79    0.1890
+                                  cdate               1        39      0.10    0.7570
+                                  cdate*cdate         1        39      0.51    0.4806
+                                  cowagen             1        39      4.82    0.0341
+                                  milkAUC             1        39      0.62    0.4343
+
+                                                   The Jenner System               05:22 Tuesday, December 8, 2026    11
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.ONETIMEA                
+                                Response Variable          weanBCS                      
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   8
+                                            Columns in Z                   4
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           48
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  88.009758103           .  1.665548
+                                  1         0            3  87.947207538  0.06255056  2.233078
+                                  2         0            3  87.829412802  0.11779474    0.6551
+                                  3         0            3  87.809930256  0.01948255  0.193446
+                                  4         0            3  87.808338624  0.00159163  0.028072
+                                  5         0            3  87.808306234  0.00003239  0.000978
+                                  6         0            3  87.808306193  0.00000004  0.000015
+                                  7         0            6  87.808306193  0.00000000  0.000029
+                                  8         0           16  87.808306193  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood        87.81
+                                           AIC  (smaller is better)     91.81
+                                           AICC (smaller is better)     92.12
+                                           BIC  (smaller is better)     90.58
+                                           CAIC (smaller is better)     92.58
+                                           HQIC (smaller is better)     89.11
+                                           Generalized Chi-Square        6.52
+                                           Gener. Chi-Square / DF        0.16
+
+                                             Covariance Parameter Estimates  
+
+                                           Cov Parm  Estimate  Standard Error
+                                           --------  --------  --------------
+                                           seasonyr    0.0969          0.0962
+                                           Residual    0.1553          0.0352
+
+                                              Solutions for Fixed Effects                    
+
+                          Effect       Estimate  Standard Error        DF   t Value  Pr > |t|
+                          -----------  --------  --------------  --------  --------  --------
+                          Intercept      5.8909          0.5080         3     11.60    0.0014
+                          calfsex      -0.01029          0.1383        39     -0.07    0.9411
+                          calfsex             0               .         .         .         .
+                          cdate         0.04422         0.03332        39      1.33    0.1923
+                          cdate*cdate  -0.00183        0.001496        39     -1.23    0.2278
+                          cowagen       -0.2036          0.1543        39     -1.32    0.1947
+                          cowagen             0               .         .         .         .
+                          milkAUC      -6.92E-4        3.737E-4        39     -1.85    0.0717
+
+                                             Type I Tests of Fixed Effects           
+
+                                  Effect         Num DF    Den DF   F Value    Pr > F
+                                  -----------  --------  --------  --------  --------
+                                  calfsex             1        39      0.08    0.7830
+                                  cdate               1        39      1.63    0.2088
+                                  cdate*cdate         1        39      1.25    0.2706
+                                  cowagen             1        39      1.07    0.3076
+                                  milkAUC             1        39      3.43    0.0717
+

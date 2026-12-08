@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_calf_weights_repeated_measures",
+  "source_file": "Code/calvesrepmeasures.sas",
+  "source_blob_sha": "613697db11b818f33aa7fd84b1f12aaf7934cb76",
+  "source_commit": "87b14036303f4d570ba6a4239c9d6523ace844ac",
+  "notes": "Repeated-measures GLIMMIX models of calf weight by day, from calvesrepmeasures.sas; 96 rows sampled inline; PROC IMPORT replaced by a data step; ANTE(1) block omitted."
+}
